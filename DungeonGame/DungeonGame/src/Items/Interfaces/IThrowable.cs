@@ -2,7 +2,8 @@
 
 namespace DungeonGame.Items.Interfaces;
 
-public interface IThrowable
+public interface IThrowable : IItem
 {
-    void Use(ICombatant user, ICombatant target);
+    void Use(IDamageable target);
+    int Damage { get; }
 }

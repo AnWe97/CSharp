@@ -30,6 +30,8 @@ public class GameEngine
     
     public void Run(ICombatant player)
     {
+        bool leftDungeon = false;
+
         foreach (IRoom room in _rooms)
         {
             room.Enter(player);
@@ -43,7 +45,7 @@ public class GameEngine
             }
             
             _logger.Clear();
-            _logger.Log($"Room cleared.");
+            _logger.Log("Room cleared.");
             
             bool proceed = false;
 
@@ -60,9 +62,34 @@ public class GameEngine
                 }
                 else if (action == DungeonAction.UseItem)
                 {
-                    _itemUsageService.UseItem(player);
+                    _itemUsageService.UseItem(player, new List<ICombatant>());
+                }
+                else if (action == DungeonAction.LeaveDungeon)
+                {
+                    leftDungeon = true;
+                    break;
                 }
             }
+
+            if (leftDungeon)
+            {
+                break;
+            }
+        }
+        
+        if (player.IsAlive)
+        {
+            _logger.Clear();
+            _logger.Log(leftDungeon 
+                ? "You left the dungeon alive!" 
+                : "Congratulations, you killed all enemies!");
+            
+            if (player is IGoldHolder goldHolder)
+            {
+                _logger.Log($"You managed to get {goldHolder.Gold} Gold.");
+            }
+            
+            _logger.NextTurn();
         }
     }
 }

@@ -16,6 +16,7 @@ public class ConsoleDungeonActionSelector : IDungeonActionSelector
     {
         _logger.Log("(1) Use Item");
         _logger.Log("(2) Continue");
+        _logger.Log("(3) Leave Dungeon");
 
         while (true)
         {
@@ -27,6 +28,8 @@ public class ConsoleDungeonActionSelector : IDungeonActionSelector
                     return DungeonAction.UseItem;
                 case "2":
                     return DungeonAction.Continue;
+                case "3":
+                    return DungeonAction.LeaveDungeon;
                 default:
                     _logger.Log("Invalid choice.");
                     break;

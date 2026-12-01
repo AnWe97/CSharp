@@ -5,5 +5,5 @@ namespace DungeonGame.Services.Interfaces;
 
 public interface IItemUsageService
 {
-    bool UseItem(ICombatant user);
+    bool UseItem(ICombatant user, List<ICombatant> enemies);
 }

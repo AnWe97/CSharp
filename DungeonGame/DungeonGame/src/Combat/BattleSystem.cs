@@ -36,75 +36,69 @@ public class BattleSystem
             _logger.NextTurn();
             return;
         }
-        
+
         while (player.IsAlive && enemies.Count > 0)
         {
             _logger.Clear();
             _statusDisplay.ShowCombatStatus(player, enemies, roomName);
-            
-            
-            if (player.IsStunned)
+
+            bool turnCompleted = false;
+
+            while (!turnCompleted)
             {
-                _logger.Log($"{player.Name} is stunned.");
-                player.IsStunned = false;
-            }
-            else
-            {
-                bool turnCompleted = false;
-                
-                while (!turnCompleted)
+                CombatAction action = _actionSelector.SelectAction();
+
+                if (action == CombatAction.Attack)
                 {
-                    CombatAction action = _actionSelector.SelectAction();
+                    ICombatant? enemy = _enemySelector.SelectEnemy(enemies);
 
-                    if (action == CombatAction.Attack)
+                    if (enemy == null)
                     {
-                        ICombatant? enemy = _enemySelector.SelectEnemy(enemies);
-
-                        if (enemy == null)
-                        {
-                            continue;
-                        }
-                        
-                        player.Attack(enemy);
-                        turnCompleted = true;
-                        
-                        if (!enemy.IsAlive)
-                        {
-                            if (enemy is ILootable lootable && player is IGoldHolder goldHolder)
-                            {
-                                _logger.Log($"{player.Name} got {lootable.GoldAmount} Gold.");
-                                goldHolder.AddGold(lootable.GoldAmount);
-                            }
-
-                            enemies.Remove(enemy);
-                        }
-                        
-                    }else if (action == CombatAction.UseItem)
-                    {
-                        turnCompleted = _itemUsageService.UseItem(player);
+                        continue;
                     }
+
+                    player.Attack(enemy);
+                    turnCompleted = true;
+
                 }
+                else if (action == CombatAction.UseItem)
+                {
+                    turnCompleted = _itemUsageService.UseItem(player, enemies);
+                }
+
+                CheckEnemyDeaths(player, enemies);
             }
+
 
             foreach (var currentEnemy in enemies)
             {
-                if (currentEnemy.IsStunned)
-                {
-                    _logger.Log($"{currentEnemy.Name} is stunned.");
-                    currentEnemy.IsStunned = false;
-                }
-                else
-                {
-                    currentEnemy.Attack(player);
+                currentEnemy.Attack(player);
 
-                    if (!player.IsAlive)
-                    {
-                        break;
-                    }
+                if (!player.IsAlive)
+                {
+                    break;
                 }
             }
-            
+
             _logger.NextTurn();
+        }
+    }
+
+    private void CheckEnemyDeaths(ICombatant player, List<ICombatant> enemies)
+    {
+        foreach (ICombatant e in enemies.ToList())
+        {
+            if (!e.IsAlive)
+            {
+                if (e is ILootable lootable && player is IGoldHolder goldHolder)
+                {
+                    _logger.Log($"{player.Name} got {lootable.GoldAmount} Gold.");
+                    goldHolder.AddGold(lootable.GoldAmount);
+                    
+                }
+                
+                enemies.Remove(e);
+            }
         }
     }
 }

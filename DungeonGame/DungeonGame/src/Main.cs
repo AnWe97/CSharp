@@ -10,19 +10,14 @@ using DungeonGame.Items;
 using DungeonGame.Items.Interfaces;
 using DungeonGame.Services;
 using DungeonGame.Services.Interfaces;
-using DungeonGame.World;
 using DungeonGame.World.Interfaces;
 
 var settings = new GameBalanceSettings();
 var logger = new ConsoleLogger();
-var playerAttacks = new List<IAttack>
-{
-    new LightAttack(settings.PlayerLightDamage, logger),
-    new HeavyAttack(settings.PlayerHeavyDamage, logger)
-};
 var playerItems = new List<IItem>
 {
-    new SmallHealingPotion()
+    new SmallHealingPotion(settings.SmallHealingPotionHealAmount),
+    new Bomb(settings.BombDamage)
 };
 
 IEnemyFactory enemyFactory = new EnemyFactory(settings, logger);
@@ -30,11 +25,27 @@ IAttackSelector attackSelector = new ConsoleAttackSelector(logger);
 IDungeonActionSelector dungeonActionSelector = new ConsoleDungeonActionSelector(logger);
 ICombatActionSelector combatActionSelector = new ConsoleCombatActionSelector(logger);
 IItemSelector itemSelector = new ConsoleItemSelector(logger);
-IItemUsageService itemUsageService = new ItemUsageService(itemSelector, logger);
 IStatusDisplay statusDisplay = new StatusDisplay(logger);
 IEnemySelector enemySelector = new ConsoleCombatEnemySelector(logger);
+IItemUsageService itemUsageService = new ItemUsageService(itemSelector, logger, enemySelector);
 BattleSystem system = new BattleSystem(logger, combatActionSelector, itemUsageService, statusDisplay, enemySelector);
 IRoomFactory roomFactory = new RoomFactory(settings, system, enemyFactory, logger);
+
+var playerAttacks = new List<IAttack>
+{
+    new LightAttack(
+        settings.PlayerLightDamage,
+        logger,
+        settings.PlayerLightMissChance,
+        settings.PlayerCritChance,
+        settings.PlayerLightCritDamage),
+    new HeavyAttack(
+        settings.PlayerHeavyDamage,
+        logger,
+        settings.PlayerHeavyMissChance,
+        settings.PlayerCritChance,
+        settings.PlayerHeavyCritDamage)
+};
 
 var rooms = new List<IRoom>();
 

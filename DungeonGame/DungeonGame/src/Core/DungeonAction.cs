@@ -3,5 +3,6 @@
 public enum DungeonAction
 {
     UseItem,
-    Continue
+    Continue,
+    LeaveDungeon
 }

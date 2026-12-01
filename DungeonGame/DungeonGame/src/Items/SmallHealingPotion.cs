@@ -5,7 +5,12 @@ namespace DungeonGame.Items;
 
 public class SmallHealingPotion : IConsumable
 {
-    private readonly int _healAmount = 15;
+    private readonly int _healAmount;
+
+    public SmallHealingPotion(int healAmount)
+    {
+        _healAmount = healAmount;
+    }
     
     public void Use(ICombatant player)
     {
