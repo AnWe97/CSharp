@@ -26,6 +26,7 @@ public class Player : ICombatant, IInventoryHolder, IGoldHolder
     public bool IsStunned { get; set; }
     public string Name => "Manfred";
     public bool IsAlive => Health > 0;
+    
     public void TakeDamage(int damageAmount)
     {
         Health = Math.Max(0, Health - damageAmount);
