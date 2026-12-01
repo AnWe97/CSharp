@@ -9,6 +9,10 @@ public class OrcQueen : ICombatant, ILootable
     public int Health { get; private set; }
     public int GoldAmount { get; }
     private readonly List<IAttack> _attacks;
+     public int MaxHealth { get; }
+    public bool IsStunned { get; set; }
+    public string Name => "Orc Queen";
+    public bool IsAlive => Health > 0;
 
     public OrcQueen(int health, List<IAttack> attacks, int goldAmount)
     {
@@ -17,10 +21,7 @@ public class OrcQueen : ICombatant, ILootable
         _attacks = attacks;
         GoldAmount = goldAmount;
     }
-    public int MaxHealth { get; }
-    public bool IsStunned { get; set; }
-    public string Name => "Orc Queen";
-    public bool IsAlive => Health > 0;
+   
     public void TakeDamage(int damageAmount)
     {
         Health = Math.Max(0, Health - damageAmount);
