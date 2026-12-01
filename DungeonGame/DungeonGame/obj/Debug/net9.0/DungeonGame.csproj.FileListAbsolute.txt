@@ -1,0 +1,14 @@
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.AssemblyInfoInputs.cache
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.AssemblyInfo.cs
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.csproj.CoreCompileInputs.cache
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\bin\Debug\net9.0\DungeonGame.exe
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\bin\Debug\net9.0\DungeonGame.deps.json
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\bin\Debug\net9.0\DungeonGame.runtimeconfig.json
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\bin\Debug\net9.0\DungeonGame.dll
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\bin\Debug\net9.0\DungeonGame.pdb
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.dll
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\refint\DungeonGame.dll
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.pdb
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\DungeonGame.genruntimeconfig.cache
+C:\Users\Anton\RiderProjects\DungeonGame\DungeonGame\obj\Debug\net9.0\ref\DungeonGame.dll
