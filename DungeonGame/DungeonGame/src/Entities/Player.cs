@@ -11,6 +11,11 @@ public class Player : ICombatant, IInventoryHolder, IGoldHolder
     private readonly List<IItem> _items;
     private readonly List<IAttack> _attacks;
     private readonly IAttackSelector _attackSelector;
+    public IReadOnlyList<IItem> Items => _items;
+    public int MaxHealth { get; }
+    public bool IsStunned { get; set; }
+    public string Name => "Manfred";
+    public bool IsAlive => Health > 0;
 
     public Player(int health, List<IItem> items, List<IAttack> attacks, IAttackSelector attackSelector)
     {
@@ -21,11 +26,6 @@ public class Player : ICombatant, IInventoryHolder, IGoldHolder
         _attacks = attacks;
         _attackSelector = attackSelector;
     }
-    public IReadOnlyList<IItem> Items => _items;
-    public int MaxHealth { get; }
-    public bool IsStunned { get; set; }
-    public string Name => "Manfred";
-    public bool IsAlive => Health > 0;
     
     public void TakeDamage(int damageAmount)
     {
