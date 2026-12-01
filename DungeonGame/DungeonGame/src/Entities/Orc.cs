@@ -8,6 +8,10 @@ public class Orc : ICombatant, ILootable
     public int Health { get; private set; }
     public int GoldAmount { get;}
     private IAttack _attack;
+    public int MaxHealth { get; }
+    public bool IsStunned { get; set; }
+    public string Name => "Orc";
+    public bool IsAlive => Health > 0;
 
     public Orc(int health, IAttack attack, int goldAmount)
     {
@@ -15,11 +19,7 @@ public class Orc : ICombatant, ILootable
         MaxHealth = health;
         _attack = attack;
         GoldAmount = goldAmount;
-    }
-    public int MaxHealth { get; }
-    public bool IsStunned { get; set; }
-    public string Name => "Orc";
-    public bool IsAlive => Health > 0;
+    }    
 
     public void TakeDamage(int damageAmount)
     {
