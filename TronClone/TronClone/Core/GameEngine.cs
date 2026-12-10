@@ -35,7 +35,7 @@ public class GameEngine
 
     public void Run(List<Player> players)
     {
-        //Menu Logic?
+        _logger.RemoveCursor();
         
         while (true)
         {
