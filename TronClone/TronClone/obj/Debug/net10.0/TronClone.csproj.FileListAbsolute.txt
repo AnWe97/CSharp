@@ -1,0 +1,14 @@
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\bin\Debug\net10.0\TronClone.exe
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\bin\Debug\net10.0\TronClone.deps.json
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\bin\Debug\net10.0\TronClone.runtimeconfig.json
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\bin\Debug\net10.0\TronClone.dll
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\bin\Debug\net10.0\TronClone.pdb
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.AssemblyInfoInputs.cache
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.AssemblyInfo.cs
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.csproj.CoreCompileInputs.cache
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.dll
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\refint\TronClone.dll
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.pdb
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\TronClone.genruntimeconfig.cache
+C:\Users\a.wedemeier\RiderProjects\TronClone\TronClone\obj\Debug\net10.0\ref\TronClone.dll
