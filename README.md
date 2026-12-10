@@ -13,7 +13,7 @@ This repository serves as a hands-on workspace for experimenting with C# concept
 ## Projects
 
 * **CLI Dungeon Game:** A turn-based console dungeon crawler built with a strong focus on decoupled architecture, interfaces, factories, and SOLID design principles.
-
+* **CLI Tron Clone for Office:** A Tron like 2 Player game with focus on SOLID design principles aswell.
 *(More projects will be added over time.)*
 
 ---
