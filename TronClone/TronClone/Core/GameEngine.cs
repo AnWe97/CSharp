@@ -48,8 +48,7 @@ public class GameEngine
             {
                 if (!_fieldCheckService.CheckFieldValid(player,  _playField))
                 {
-                    player.IsAlive =  false;
-                    // _logger.Clear();
+                    player.IsAlive =  false;                    
                     _logger.Log($"{player.Sign} has lost the game.");
                     gameEnd = true;
                     break;
