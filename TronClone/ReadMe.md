@@ -27,8 +27,6 @@ Two players control their Light Cycles (`@` and `#`) simultaneously across a two
 | **Player 1** | `@` | `W` | `S` | `A` | `D` |
 | **Player 2** | `#` | `Up Arrow` | `Down Arrow` | `Left Arrow` | `Right Arrow` |
 
-*(Note: Adjust the key bindings above if your `DirectionService` uses different keys.)*
-
 ---
 
 ## Project Structure
