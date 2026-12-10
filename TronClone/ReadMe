@@ -1,78 +1,80 @@
-﻿================================================================================
-TRONCLONE
-================================================================================
+# TronClone
 
-Ein klassischer 2-Spieler-Klon des Arcade-Spiels Tron (Light Cycles) für die
-Konsole, entwickelt in C# / .NET mit einer sauberen, serviceorientierten
-Architektur.
+A classic 2-player console clone of the arcade game **Tron** (Light Cycles), built in **C# / .NET** with a clean, service-oriented architecture.
 
+---
 
-SPIELPRINZIP
---------------------------------------------------------------------------------
-Zwei Spieler steuern ihre Light Cycles (@ und #) gleichzeitig über ein
-zweidimensionales Spielfeld. Jeder Zug hinterlässt eine dauerhafte Spur.
+## Gameplay
 
-Ziel des Spiels:
-Überlebe länger als dein Gegner. Wer gegen den Spielfeldrand, seine eigene Spur
-oder die Spur des Gegners prallt, verliert die Runde.
+Two players control their Light Cycles (`@` and `#`) simultaneously across a two-dimensional grid. Every move leaves behind a permanent trail.
 
+**Objective:** Outlast your opponent. Crashing into the arena boundaries, your own trail, or your opponent's trail ends the round.
 
-FEATURES
---------------------------------------------------------------------------------
-* Lokaler 2-Spieler-Modus: Zwei Spieler treten gleichzeitig an einer Tastatur
-  gegeneinander an.
-* Flimmerfreies Konsolen-Rendering: Durch StringBuilder-Buffering und
-  Cursor-Positionierung (Console.SetCursorPosition) wird das Spielfeld flüssig
-  ohne Bildschirmflackern aktualisiert.
-* Saubere Architektur: Strikte Trennung zwischen Spiellogik (Core),
-  Entitäten (Entities), Ein-/Ausgabe (IO) und Services (Services) über
-  Interfaces.
+---
 
+## Features
 
-STEUERUNG
---------------------------------------------------------------------------------
-Spieler    | Zeichen | Hoch        | Runter       | Links        | Rechts
------------+---------+-------------+--------------+--------------+-------------
-Spieler 1  | @       | W           | S            | A            | D
-Spieler 2  | #       | Pfeil hoch  | Pfeil runter | Pfeil links  | Pfeil rechts
+* **Local 2-Player Multiplayer:** Two players compete head-to-head on the same keyboard.
+* **Flicker-Free Console Rendering:** Uses `StringBuilder` frame buffering and cursor positioning (`Console.SetCursorPosition`) for smooth updates without screen flicker.
+* **Clean Architecture:** Strict separation of concerns across game logic (`Core`), models (`Entities`), console I/O (`IO`), and game services (`Services`) via interfaces.
 
-(Hinweis: Passe die Tastenbelegung hier ggf. an deinen DirectionService an.)
+---
 
+## Controls
 
-PROJEKTSTRUKTUR
---------------------------------------------------------------------------------
+| Player | Symbol | Up | Down | Left | Right |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Player 1** | `@` | `W` | `S` | `A` | `D` |
+| **Player 2** | `#` | `Up Arrow` | `Down Arrow` | `Left Arrow` | `Right Arrow` |
+
+*(Note: Adjust the key bindings above if your `DirectionService` uses different keys.)*
+
+---
+
+## Project Structure
+
+```text
 TronClone/
-├── CLI/                 # Spielfeld-Definitionen & Interfaces (z. B. IPlayField)
-├── Core/                # Zentrale GameEngine und Hauptspielschleife
-├── Entities/            # Datenmodelle (Player, Direction-Enum)
-├── IO/                  # Konsolen-Ein-/Ausgabe (Logger, ILogger)
-├── Services/            # Spiellogik (Bewegung, Kollisionsprüfung, Rendering, Steuerung)
-└── Program.cs           # Einstiegspunkt & Dependency Setup
+├── CLI/                 # Playfield definitions & interfaces (e.g., IPlayField)
+├── Core/                # Central GameEngine and main game loop
+├── Entities/            # Domain models (Player, Direction enum)
+├── IO/                  # Console input/output abstractions (Logger, ILogger)
+├── Services/            # Game logic (movement, collision checks, rendering, input)
+└── Program.cs           # Entry point & dependency setup
+```
 
+---
 
-INSTALLATION & START
---------------------------------------------------------------------------------
-Voraussetzungen:
-* .NET SDK (z. B. .NET 8.0 oder neuer)
+## Getting Started
 
-Projekt ausführen:
-1. Repository klonen:
-   git clone <deine-repository-url>
+### Prerequisites
+
+* [.NET SDK](https://microsoft.com) (.NET 8.0 or newer)
+
+### Running the Game
+
+1. **Clone the repository:**
+   ```bash
+   git clone <your-repository-url>
    cd TronClone
+   ```
 
-2. Anwendung starten:
+2. **Run the application:**
+   ```bash
    dotnet run
+   ```
 
+---
 
-MÖGLICHE ERWEITERUNGEN
---------------------------------------------------------------------------------
-* Startmenü und Runden-Neustart ohne Programmabbruch
-* Farbige Darstellung der Spieler in der Konsole
-* Einstellbare Spielgeschwindigkeit und Spielfeldgröße
-* Punktestand über mehrere Runden
+## Future Improvements
 
+* Start menu and instant round restart without closing the app
+* Colored console rendering for players and trails
+* Configurable tick speed and arena dimensions
+* Multi-round score tracking
 
-LIZENZ
---------------------------------------------------------------------------------
-Dieses Projekt steht unter der MIT-Lizenz – frei zur Nutzung und
-Weiterentwicklung.
+---
+
+## License
+
+This project is licensed under the **MIT License** – feel free to use, modify, and distribute it.
