@@ -30,7 +30,3 @@ for (int i = 0; i < settings.PlayerCount; i++)
 GameEngine gameEngine = new GameEngine(logger, playField, playFieldPrintService, directionService, moveService, fieldCheckService);
 
 gameEngine.Run(players);
-
-
-//To Do:
-//- Menu?
