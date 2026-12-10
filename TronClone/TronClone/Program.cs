@@ -33,6 +33,4 @@ gameEngine.Run(players);
 
 
 //To Do:
-//- Collision (Fields/Border)
-//- End Screen
 //- Menu?
