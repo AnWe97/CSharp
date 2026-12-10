@@ -1,0 +1,78 @@
+﻿================================================================================
+TRONCLONE
+================================================================================
+
+Ein klassischer 2-Spieler-Klon des Arcade-Spiels Tron (Light Cycles) für die
+Konsole, entwickelt in C# / .NET mit einer sauberen, serviceorientierten
+Architektur.
+
+
+SPIELPRINZIP
+--------------------------------------------------------------------------------
+Zwei Spieler steuern ihre Light Cycles (@ und #) gleichzeitig über ein
+zweidimensionales Spielfeld. Jeder Zug hinterlässt eine dauerhafte Spur.
+
+Ziel des Spiels:
+Überlebe länger als dein Gegner. Wer gegen den Spielfeldrand, seine eigene Spur
+oder die Spur des Gegners prallt, verliert die Runde.
+
+
+FEATURES
+--------------------------------------------------------------------------------
+* Lokaler 2-Spieler-Modus: Zwei Spieler treten gleichzeitig an einer Tastatur
+  gegeneinander an.
+* Flimmerfreies Konsolen-Rendering: Durch StringBuilder-Buffering und
+  Cursor-Positionierung (Console.SetCursorPosition) wird das Spielfeld flüssig
+  ohne Bildschirmflackern aktualisiert.
+* Saubere Architektur: Strikte Trennung zwischen Spiellogik (Core),
+  Entitäten (Entities), Ein-/Ausgabe (IO) und Services (Services) über
+  Interfaces.
+
+
+STEUERUNG
+--------------------------------------------------------------------------------
+Spieler    | Zeichen | Hoch        | Runter       | Links        | Rechts
+-----------+---------+-------------+--------------+--------------+-------------
+Spieler 1  | @       | W           | S            | A            | D
+Spieler 2  | #       | Pfeil hoch  | Pfeil runter | Pfeil links  | Pfeil rechts
+
+(Hinweis: Passe die Tastenbelegung hier ggf. an deinen DirectionService an.)
+
+
+PROJEKTSTRUKTUR
+--------------------------------------------------------------------------------
+TronClone/
+├── CLI/                 # Spielfeld-Definitionen & Interfaces (z. B. IPlayField)
+├── Core/                # Zentrale GameEngine und Hauptspielschleife
+├── Entities/            # Datenmodelle (Player, Direction-Enum)
+├── IO/                  # Konsolen-Ein-/Ausgabe (Logger, ILogger)
+├── Services/            # Spiellogik (Bewegung, Kollisionsprüfung, Rendering, Steuerung)
+└── Program.cs           # Einstiegspunkt & Dependency Setup
+
+
+INSTALLATION & START
+--------------------------------------------------------------------------------
+Voraussetzungen:
+* .NET SDK (z. B. .NET 8.0 oder neuer)
+
+Projekt ausführen:
+1. Repository klonen:
+   git clone <deine-repository-url>
+   cd TronClone
+
+2. Anwendung starten:
+   dotnet run
+
+
+MÖGLICHE ERWEITERUNGEN
+--------------------------------------------------------------------------------
+* Startmenü und Runden-Neustart ohne Programmabbruch
+* Farbige Darstellung der Spieler in der Konsole
+* Einstellbare Spielgeschwindigkeit und Spielfeldgröße
+* Punktestand über mehrere Runden
+
+
+LIZENZ
+--------------------------------------------------------------------------------
+Dieses Projekt steht unter der MIT-Lizenz – frei zur Nutzung und
+Weiterentwicklung.
