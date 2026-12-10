@@ -18,4 +18,9 @@ public class Logger : ILogger
     {
         Console.Write(message);
     }
+
+    public void RemoveCursor()
+    {
+        Console.CursorVisible = false;
+    }
 }
